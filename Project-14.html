@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Markdown Editor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+        }
+
+        textarea {
+            width: 50%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 14px;
+        }
+
+        .preview {
+            width: 50%;
+            padding: 15px;
+            background: #f4f4f4;
+            overflow-y: auto;
+        }
+
+        h1, h2, h3 {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<textarea id="editor" placeholder="Write Markdown here..."></textarea>
+<div class="preview" id="preview"></div>
+
+<script>
+    const editor = document.getElementById("editor");
+    const preview = document.getElementById("preview");
+
+    editor.addEventListener("input", function () {
+        let text = editor.value;
+
+        // Basic Markdown Conversion
+        text = text.replace(/^### (.*$)/gim, "<h3>$1</h3>");
+        text = text.replace(/^## (.*$)/gim, "<h2>$1</h2>");
+        text = text.replace(/^# (.*$)/gim, "<h1>$1</h1>");
+        text = text.replace(/\*\*(.*)\*\*/gim, "<b>$1</b>");
+        text = text.replace(/\*(.*)\*/gim, "<i>$1</i>");
+        text = text.replace(/\n/gim, "<br>");
+
+        preview.innerHTML = text;
+    });
+</script>
+
+</body>
+</html>
